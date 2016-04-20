@@ -1,0 +1,53 @@
+.. simLAB documentation master file, created by
+   sphinx-quickstart on Thu Mar 03 15:56:01 2016.
+   You can adapt this file completely to your liking, but it should at least
+   contain the root `toctree` directive.
+
+simLAB documentation
+==================================
+
+Contents:
+
+.. toctree::
+   :maxdepth: 2
+
+.. automodule:: sim_shell
+ 
+.. autoclass:: SimShell
+    :members:         
+        query_code_status,
+        verify_code,
+        force_security_codes,
+        validate_pin1,
+        apdu,
+        cd,
+        read,
+        readi,
+        write,
+        writei,
+        select_sim_card,
+        get_plmn,
+        set_plmn,
+        log_level,
+        open_channel,
+        close_channel,
+        get_ust,
+        set_ust,
+        delete,
+        create,
+        create_arr,
+        pwd,
+        ls,
+        resize,
+        backup,
+        extend,
+        sat,
+        set_active_channel
+
+Indices and tables
+==================
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`
+

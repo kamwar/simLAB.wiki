@@ -1,0 +1,856 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>simLAB documentation &mdash; simLAB 1.0 documentation</title>
+    
+    <link rel="stylesheet" href="_static/classic.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    './',
+        VERSION:     '1.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="simLAB 1.0 documentation" href="#" /> 
+  </head>
+  <body role="document">
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="#">simLAB 1.0 documentation</a> &raquo;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="simlab-documentation">
+<h1>simLAB documentation<a class="headerlink" href="#simlab-documentation" title="Permalink to this headline">¶</a></h1>
+<p>Contents:</p>
+<div class="toctree-wrapper compound">
+<ul class="simple">
+</ul>
+</div>
+<span class="target" id="module-sim_shell"></span><dl class="class">
+<dt id="sim_shell.SimShell">
+<em class="property">class </em><code class="descclassname">sim_shell.</code><code class="descname">SimShell</code><span class="sig-paren">(</span><em>simCtrl</em>, <em>interactive=False</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell" title="Permalink to this definition">¶</a></dt>
+<dd><p>===SIM SHELL===</p>
+<dl class="method">
+<dt id="sim_shell.SimShell.apdu">
+<code class="descname">apdu</code><span class="sig-paren">(</span><em>data</em>, <em>channel=None</em>, <em>mode=None</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.apdu" title="Permalink to this definition">¶</a></dt>
+<dd><p>Send raw APDU to SIM.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>apdu data [channel] [mode]</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">data: raw APDU (hex).</div>
+<div class="line">channel: logical channel</div>
+<div class="line">mode: inject mode:</div>
+<div class="line-block">
+<div class="line">INJECT_READY = 0</div>
+<div class="line">INJECT_NO_FORWARD = 1</div>
+<div class="line">INJECT_WITH_FORWARD = 1</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">apdu</span> <span class="mi">00</span><span class="n">A40004023F00</span>
+<span class="o">/&gt;</span><span class="n">apdu</span> <span class="s2">&quot;00 A4 00 04 02 3F 00&quot;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.backup">
+<code class="descname">backup</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.backup" title="Permalink to this definition">¶</a></dt>
+<dd><p>Backup SIM file system. Output file is saved as
+../sim_soft/sim_backup_&lt;imsi&gt;.xml. To use the backup file in
+soft SIM, replace the file ../sim_soft/sim_backup.xml.
+Remove ../sim_soft/sim_backup.xml to restore default soft SIM files.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>backup</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: saved xml file path</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">backup</span>
+<span class="n">data</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">proj</span><span class="o">/</span><span class="n">simlab</span><span class="o">/</span><span class="n">sim_soft</span><span class="o">/</span><span class="n">sim_backup_001010123456789</span><span class="o">.</span><span class="n">xml</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.cd">
+<code class="descname">cd</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.cd" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change current file or directory (select file).</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>cd path</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path</div>
+<div class="line-block">
+<div class="line">Supports following formats:</div>
+<div class="line-block">
+<div class="line">absolute path</div>
+<div class="line-block">
+<div class="line">/7F10/5F3A/4F3</div>
+</div>
+<div class="line">reference path</div>
+<div class="line-block">
+<div class="line">. current selected file</div>
+</div>
+<div class="line">parent DF</div>
+<div class="line-block">
+<div class="line">.. parrent DF of the current DF</div>
+</div>
+<div class="line">best effort</div>
+<div class="line-block">
+<div class="line">EF_IMSI</div>
+<div class="line-block">
+<div class="line">Prority to find file: ADF_USIM, ADF_ISIM, 7F20, MF.</div>
+</div>
+</div>
+<div class="line">adf names</div>
+<div class="line-block">
+<div class="line">/ADF_0/6F48 AID in first EF_DIR record</div>
+<div class="line">/ADF_USIM/6F48 USIM Aid in EF_DIR</div>
+<div class="line">/ADF_ISIM/6F04 ISIM Aid in EF_DIR</div>
+</div>
+<div class="line">combined</div>
+<div class="line-block">
+<div class="line">/7F10/../ADF_USIM/EF_IMSI</div>
+</div>
+</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: get response value (hex)</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">cd</span> <span class="o">/</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="n">EF_IMSI</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="mi">6</span><span class="n">F07</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">/</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="mi">6</span><span class="n">F07</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">/</span><span class="mi">7</span><span class="n">F20</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="n">DF_GSM</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">./</span><span class="mi">6</span><span class="n">F07</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">..</span>
+<span class="o">/&gt;</span><span class="n">cd</span> <span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.close_channel">
+<code class="descname">close_channel</code><span class="sig-paren">(</span><em>originChannel</em>, <em>targetChannel</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.close_channel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the logical channel (target) from an origin channel.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>close_channel originChannel targetChannel</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">originChannel: 0 &#8211; basic channel.</div>
+<div class="line">targetChannel: range (1&#8211;n), n &#8211; max number of logical channels.
+Only for already opened channels.</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">close_channel</span> <span class="mi">0</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.create">
+<code class="descname">create</code><span class="sig-paren">(</span><em>path</em>, <em>param=None</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.create" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create file or directory.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>create path [param]</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description. To create DF/ADF add &#8216;/&#8217; at the end of path.</div>
+<div class="line">param: file creation parameters.</div>
+<div class="line-block">
+<div class="line">EF creation</div>
+<div class="line-block">
+<div class="line">shareable: range (0,1), default 1.</div>
+<div class="line">fileType: range (1,2,6), default 2</div>
+<div class="line-block">
+<div class="line">1 &#8211; TRANSPARENT_STRUCTURE</div>
+<div class="line">2 &#8211; LINEAR_FIXED_STRUCTURE</div>
+<div class="line">6 &#8211; CYCLIC_STRUCTURE.</div>
+</div>
+<div class="line">fileSize: default 60(hex).</div>
+<div class="line">recordLength: default 20(hex).</div>
+<div class="line">LcsiValue: default 5(hex).</div>
+<div class="line">se01: default 2(hex).</div>
+<div class="line">sfi: default 0(hex).</div>
+</div>
+<div class="line">DF/ADF creation</div>
+<div class="line-block">
+<div class="line">shareable: range (0,1), default 1.</div>
+<div class="line">totalFileSize: default 64(hex).</div>
+<div class="line">LcsiValue: default 5(hex).</div>
+<div class="line">se01: default 2(hex).</div>
+<div class="line">sfi: default 0(hex).</div>
+<div class="line">aid: Add AID parameter for ADF creation.</div>
+</div>
+<div class="line">After DF creation, EF_ARR is automatically created as well.</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<p>Create directory DEED:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">create</span> <span class="o">/</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="n">DEED</span><span class="o">/</span>
+</pre></div>
+</div>
+<p>Create directory BEEF and elementary file DEAF:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">create</span> <span class="o">/</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="n">BEEF</span><span class="o">/</span><span class="n">DEAF</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.create_arr">
+<code class="descname">create_arr</code><span class="sig-paren">(</span><em>path</em>, <em>fileParam=None</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.create_arr" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create EF_ARR file.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>create_arr path [param]</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description. To create DF/ADF add / at the end of path.</div>
+<div class="line">param: EF_ARR creation parameters.</div>
+<div class="line-block">
+<div class="line">shareable: range (0,1), default 1.</div>
+<div class="line">LcsiValue: default 5(hex).</div>
+<div class="line">nbrOfRecords: default 9(hex).</div>
+<div class="line">recordSize: default 60(hex).</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">create_arr</span> <span class="o">/</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="n">DEED</span><span class="o">/</span><span class="mi">6</span><span class="n">F06</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.delete">
+<code class="descname">delete</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.delete" title="Permalink to this definition">¶</a></dt>
+<dd><p>Delete file or directory.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>delete path</dd>
+<dt>Args:</dt>
+<dd>path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">delete</span> <span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="n">DEED</span><span class="o">/</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.extend">
+<code class="descname">extend</code><span class="sig-paren">(</span><em>path</em>, <em>sizeToExtend</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.extend" title="Permalink to this definition">¶</a></dt>
+<dd><p>Extend the size of a transparent or a linear fixed file.
+The command is supported by Gemalto SIM cards (GemXplore 3G).</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>extend path sizeToExtend</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</div>
+<div class="line">sizeToExtend: specifies the size or the number of records of the extension.</div>
+<div class="line-block">
+<div class="line">Transparent EF: size of extension (max = 255).</div>
+<div class="line">Linear Fixed EF: number of records (max = 254).</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status   OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">extend</span> <span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="n">BEEF</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.force_security_codes">
+<code class="descname">force_security_codes</code><span class="sig-paren">(</span><em>state</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.force_security_codes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Force verification with default value of security codes.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>force_security_codes state</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">state:</div>
+<div class="line-block">
+<div class="line">0 &#8211; prompt user every time to verify security code.</div>
+<div class="line">1 &#8211; force verification of security codes if there is maximum number of attemps left.</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">force_security_codes</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.get_plmn">
+<code class="descname">get_plmn</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.get_plmn" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get HPLMN (part of EF_IMSI and EF_AD).</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>get_plmn</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: MNC (Mobile Country Code) + MNC (Mobile Network Code).</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">get_plmn</span>
+<span class="n">data</span> <span class="mi">00101</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.get_ust">
+<code class="descname">get_ust</code><span class="sig-paren">(</span><em>serviceId</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.get_ust" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get service value from EF_UST.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>get_ust serviceId</dd>
+<dt>Args:</dt>
+<dd>serviceId: service number in EF_UST.</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: Service value</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">get_ust</span> <span class="mi">17</span>
+<span class="n">data</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.log_level">
+<code class="descname">log_level</code><span class="sig-paren">(</span><em>level</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.log_level" title="Permalink to this definition">¶</a></dt>
+<dd><p>Configure logging level.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>log_level level</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">level:</div>
+<div class="line-block">
+<div class="line">0 &#8211; ERROR</div>
+<div class="line">1 &#8211; WARNING</div>
+<div class="line">2 &#8211; INFO (Default)</div>
+<div class="line">3 &#8211; DEBUG</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">log_level</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.ls">
+<code class="descname">ls</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.ls" title="Permalink to this definition">¶</a></dt>
+<dd><p>List files and directories.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>ls</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: childs (EF, DF, ADF) of current selected file.</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">ls</span>
+<span class="n">data</span> <span class="mi">7</span><span class="n">F10</span><span class="o">/</span><span class="p">,</span><span class="mi">7</span><span class="n">F20</span><span class="o">/</span><span class="p">,</span><span class="mi">2</span><span class="n">FE2</span><span class="p">,</span><span class="mi">2</span><span class="n">F05</span><span class="p">,</span><span class="mi">2</span><span class="n">F06</span><span class="p">,</span><span class="mi">2</span><span class="n">F00</span><span class="p">,</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="p">,</span><span class="n">ADF_ISIM</span><span class="o">/</span><span class="p">,</span><span class="mi">7</span><span class="n">F21</span><span class="o">/</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.open_channel">
+<code class="descname">open_channel</code><span class="sig-paren">(</span><em>originChannel</em>, <em>targetChannel</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.open_channel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Open logical channel (target) from an origin channel.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>open_channel originChannel targetChannel</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">originChannel: 0 &#8211; basic channel.</div>
+<div class="line">targetChannel:</div>
+<div class="line-block">
+<div class="line">range (0&#8211;n), n &#8211; max number of logical channels.</div>
+<div class="line">0 &#8211; assign first available logical channel.</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">open_channel</span> <span class="mi">0</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.pwd">
+<code class="descname">pwd</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.pwd" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get current file path.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>pwd</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data:</div>
+<div class="line-block">
+<div class="line">path: absolute path, DF and ADF end with &#8216;/&#8217;.</div>
+<div class="line">name: file/Directory name.</div>
+<div class="line">simId: range (0 &#8211; n&#8211;1), n &#8211; number of SIM cards.</div>
+</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="mi">6</span><span class="n">F46</span><span class="o">&gt;</span><span class="n">pwd</span>
+<span class="n">data</span> <span class="n">path</span><span class="o">=/</span><span class="n">ADF0</span><span class="o">/</span><span class="mi">6</span><span class="n">F46</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="n">EF_SPN</span><span class="p">,</span><span class="n">simId</span><span class="o">=</span><span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.query_code_status">
+<code class="descname">query_code_status</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.query_code_status" title="Permalink to this definition">¶</a></dt>
+<dd><p>Query security code status.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>query_code_status code</dd>
+<dt>Args:</dt>
+<dd>code: pin1|pin2|puk1|puk2|adm1|adm4</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data:</div>
+<div class="line-block">
+<div class="line">attempts_left:</div>
+<div class="line-block">
+<div class="line">range (0&#8211;10),</div>
+<div class="line">current number of code attempts left.</div>
+</div>
+</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">query_code_status</span> <span class="n">pin1</span>
+<span class="n">data</span> <span class="n">attempts_left</span><span class="o">=</span><span class="mi">3</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.read">
+<code class="descname">read</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.read" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read raw file data.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>read path</dd>
+<dt>Args:</dt>
+<dd>path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: raw file data (hex).</div>
+<div class="line-block">
+<div class="line">For cyclic or linear fixed files, records are separated by semicolon.</div>
+</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">read</span> <span class="n">EF_IMSI</span>
+<span class="mi">080910101032547698</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.readi">
+<code class="descname">readi</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.readi" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read file and interpreted file data.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>readi path</dd>
+<dt>Args:</dt>
+<dd>path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</dd>
+<dt>Returns:</dt>
+<dd><div class="first last line-block">
+<div class="line">status: OK|NOK</div>
+<div class="line">data: interpreted file data.</div>
+<div class="line-block">
+<div class="line">For cyclic or linear fixed files, records are separated by semicolon.</div>
+</div>
+</div>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">readi</span> <span class="n">EF_IMSI</span>
+<span class="mi">001010123456789</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.resize">
+<code class="descname">resize</code><span class="sig-paren">(</span><em>path</em>, <em>newFileSize</em>, <em>fillPattern=None</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.resize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Resize file or directory. The command is NOT supported by
+Gemalto SIM cards (GemXplore 3G).</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>resize path newFileSize [fillPattern]</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</div>
+<div class="line">newFileSize: new size of the file (hex).</div>
+<div class="line">fillPattern: the value of the newly allocated memory (hex).</div>
+<div class="line-block">
+<div class="line">The memory will be filled with 0xFF by default.</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status   OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">resize</span> <span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="n">BEEF</span> <span class="mi">6</span><span class="n">F</span>
+<span class="o">/&gt;</span><span class="n">resize</span> <span class="o">/</span><span class="n">ADF0</span><span class="o">/</span><span class="n">BEEF</span> <span class="mi">6</span><span class="n">F</span> <span class="n">A5A5A5A5A5A5</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.sat">
+<code class="descname">sat</code><span class="sig-paren">(</span><em>param</em>, <em>value=None</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.sat" title="Permalink to this definition">¶</a></dt>
+<dd><p>Trigger SAT (Sim Application Toolkit) command.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>sat param value</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">param: refresh|apdu</div>
+<div class="line">value: depends on param</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">sat</span> <span class="n">refresh</span> <span class="mi">1</span>
+<span class="n">data</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.select_sim_card">
+<code class="descname">select_sim_card</code><span class="sig-paren">(</span><em>simId</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.select_sim_card" title="Permalink to this definition">¶</a></dt>
+<dd><p>Select active SIM in shell.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>select_sim_card simId</dd>
+<dt>Args:</dt>
+<dd>simId: range (0 &#8211; n&#8211;1), n &#8211; number of SIM cards.</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">select_sim_card</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.set_active_channel">
+<code class="descname">set_active_channel</code><span class="sig-paren">(</span><em>channel</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.set_active_channel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set active logical channel.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>set_active_channel channel</dd>
+<dt>Args:</dt>
+<dd>channel: one of the already opened logical channels</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">set_active_channel</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.set_plmn">
+<code class="descname">set_plmn</code><span class="sig-paren">(</span><em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.set_plmn" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change HPLMN (part of EF_IMSI and EF_AD).</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>set_plmn value</dd>
+<dt>Args:</dt>
+<dd>value: MNC (Mobile Country Code) + MNC (Mobile Network Code)</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">set_plmn</span> <span class="mi">00101</span>
+<span class="o">/&gt;</span><span class="n">set_plmn</span> <span class="mi">310410</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.set_ust">
+<code class="descname">set_ust</code><span class="sig-paren">(</span><em>serviceId</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.set_ust" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set specified service value in EF_UST.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>set_ust serviceId value</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">serviceId: service number in EF_UST.</div>
+<div class="line">value: service value, range (0,1).</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">set_ust</span> <span class="mi">17</span> <span class="mi">1</span>
+<span class="n">data</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.validate_pin1">
+<code class="descname">validate_pin1</code><span class="sig-paren">(</span><em>state</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.validate_pin1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Validate PIN1. If force_security_codes is 1, then default
+security codes will be used for verification if there is maximum
+number of attemps left.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>validate_pin1 state</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">state</div>
+<div class="line-block">
+<div class="line">0 &#8211; unvalidate (disable) PIN1.</div>
+<div class="line">1 &#8211; validate (enable) PIN1.</div>
+</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">validate_pin1</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.verify_code">
+<code class="descname">verify_code</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.verify_code" title="Permalink to this definition">¶</a></dt>
+<dd><p>Verify security code. If force_security_codes is 1, then default
+security codes will be used for verification if there is maximum
+number of attemps left.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>verify_code code</dd>
+<dt>Args:</dt>
+<dd>code: pin1|pin2|puk1|puk2|adm1|adm4</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">verify_code</span> <span class="n">pin1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.write">
+<code class="descname">write</code><span class="sig-paren">(</span><em>path</em>, <em>data</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.write" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write file with raw data.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>write path data</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</div>
+<div class="line">data: raw data (hex). Separate records by semicolon for cyclic or linear fixed files.</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">write</span> <span class="n">EF_IMSI</span> <span class="mi">080910101032547698</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="sim_shell.SimShell.writei">
+<code class="descname">writei</code><span class="sig-paren">(</span><em>path</em>, <em>value</em><span class="sig-paren">)</span><a class="headerlink" href="#sim_shell.SimShell.writei" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write file with inerpreted data.</p>
+<dl class="docutils">
+<dt>Usage:</dt>
+<dd>writei path value</dd>
+<dt>Args:</dt>
+<dd><div class="first last line-block">
+<div class="line">path: check <a class="reference internal" href="#sim_shell.SimShell.cd" title="sim_shell.SimShell.cd"><code class="xref py py-func docutils literal"><span class="pre">cd()</span></code></a> command description.</div>
+<div class="line">value: interpreted data. Separate records by semicolon for cyclic or linear fixed files.</div>
+</div>
+</dd>
+<dt>Returns:</dt>
+<dd>status: OK|NOK</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="o">/&gt;</span><span class="n">writei</span> <span class="n">EF_IMSI</span> <span class="mi">001010123456789</span>
+<span class="o">/&gt;</span><span class="n">writei</span> <span class="o">/</span><span class="n">ADF_USIM</span><span class="o">/</span><span class="n">EF_SPN</span> <span class="s2">&quot;name=simLAB.spn,display=1&quot;</span>
+<span class="o">/&gt;</span><span class="n">writei</span> <span class="n">EF_IMPU</span> <span class="n">sip</span><span class="p">:</span><span class="n">user</span><span class="nd">@test</span><span class="o">.</span><span class="mi">3</span><span class="n">gpp</span><span class="o">.</span><span class="n">com</span><span class="p">;</span><span class="n">sip</span><span class="p">:</span><span class="o">+</span><span class="mi">11234567890</span><span class="nd">@test</span><span class="o">.</span><span class="mi">3</span><span class="n">gpp</span><span class="o">.</span><span class="n">com</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this headline">¶</a></h1>
+<ul class="simple">
+<li><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></li>
+<li><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></li>
+<li><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></li>
+</ul>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="#">Table Of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">simLAB documentation</a></li>
+<li><a class="reference internal" href="#indices-and-tables">Indices and tables</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="#">simLAB 1.0 documentation</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &copy; Copyright 2016, Kamil Wartanowicz.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.4.1.
+    </div>
+  </body>
+</html>
