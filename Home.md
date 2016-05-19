@@ -52,8 +52,8 @@ There are problems with installing lxml by pip, use easy_install instead
   ```
   >Note: don't use "pip install pyscard", ../smartcard/scard/scard.py will be missing
 
-6. Download libusb-win32 from https://sourceforge.net/projects/libusb-win32/files/latest/download<br>
-Copy .\libusb-win32-bin-1.2.6.0\bin\amd64\ **libusb0.dll** to C:\Python27<br>
+6. Download libusb from https://sourceforge.net/projects/libusb/files/libusb-1.0/<br>
+Copy .\MS64\dll\libusb-1.0.dll to C:\Python27<br>
 If **simTrace** HW is connected, run .\libusb-win32-bin-1.2.6.0\bin\inf-wizard and install driver for **AT91USBSserial**
 
 > **Microsoft Windows Installation issues**<br>
