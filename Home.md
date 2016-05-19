@@ -10,7 +10,22 @@ Manage the SIM card with read, write, create, delete commands. You don't have to
 Environment setup
 ============
 
-simLAB Installation under Linux
+simLAB installation with docker
+------------------
+1. Install docker https://docs.docker.com/v1.8/installation
+
+2. Download and run image with command
+  ```
+  $docker run  -it --privileged -v /dev/bus/usb:/dev/bus/usb kamwar/simlab
+  ```
+
+3. To start simLAB with virtual SIM use the following command in docker shell
+  ```
+  #python mim/mim_soft.py
+  ```
+  >No hardware is needed for virtual SIM editing. More info can be found [here](https://github.com/kamwar/simlab_docker)
+
+simLAB installation under Linux
 ------------------
   ```
   $ sudo apt-get install python-pip
@@ -23,7 +38,7 @@ simLAB Installation under Linux
   $ sudo pip install plac gevent zerorpc
   ```
 
-simLAB Installation under Microsoft Windows 7
+simLAB installation under Microsoft Windows 7
 ------------------
 1. Install **python 2.7.11** 64bit<br>
 Add C:\Python27 to system enviroment variable PATH
