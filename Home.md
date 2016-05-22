@@ -14,12 +14,17 @@ simLAB installation with docker
 ------------------
 1. Install docker https://docs.docker.com/v1.8/installation
 
-2. Download and run image with command
+2. Kill pcscd process if it's started on your host 
+  ```
+  $killall pcscd
+  ```
+
+3. Download and run image with command
   ```
   $docker run  -it --privileged -v /dev/bus/usb:/dev/bus/usb kamwar/simlab
   ```
 
-3. To start simLAB with virtual SIM use the following command in docker shell
+4. To start simLAB with virtual SIM use the following command inside container
   ```
   #python mim/mim_soft.py
   ```
