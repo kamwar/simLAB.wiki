@@ -41,6 +41,9 @@ simLAB installation under Linux
   $ sudo apt-get install python-pyscard
   $ sudo easy_install pyusb lxml
   $ sudo pip install plac gevent zerorpc
+  $ git clone https://github.com/kamwar/simLAB.git
+  $ cd ./simLAB
+  $ sudo python simlab.py
   ```
 
 simLAB installation under Microsoft Windows 7
@@ -64,7 +67,7 @@ There are problems with installing lxml by pip, use easy_install instead
   $ easy_install lxml
   ```
 
-5. Install **pyscard**
+5. Install **pyscard**, use e.g. git-scm for windows
   ```
   $ git clone https://github.com/LudovicRousseau/pyscard.git
   $ cd ./pyscard/
@@ -75,6 +78,13 @@ There are problems with installing lxml by pip, use easy_install instead
 6. Download libusb from https://sourceforge.net/projects/libusb/files/libusb-1.0/<br>
 Copy .\MS64\dll\libusb-1.0.dll to C:\Python27<br>
 If **simTrace** HW is connected, run .\libusb-win32-bin-1.2.6.0\bin\inf-wizard and install driver for **AT91USBSserial**
+
+7. Download and run **simLAB**, use e.g. git-scm for windows
+```
+  $ git clone https://github.com/kamwar/simLAB.git
+  $ cd ./simLAB
+  $ sudo python simlab.py
+```
 
 > **Microsoft Windows Installation issues**<br>
 Gevent installation error: _Setup script exited with error: Unable to find vcvarsall.bat_. Depending on the Visual studio installer, set in terminal
