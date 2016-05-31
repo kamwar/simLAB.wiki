@@ -83,7 +83,7 @@ If **simTrace** HW is connected, run .\libusb-win32-bin-1.2.6.0\bin\inf-wizard a
 ```
   $ git clone https://github.com/kamwar/simLAB.git
   $ cd ./simLAB
-  $ sudo python simlab.py
+  $ python simlab.py
 ```
 
 > **Microsoft Windows Installation issues**<br>
