@@ -103,7 +103,8 @@ Gevent installation error: _Setup script exited with error: Unable to find vcvar
 
 simlabTrace Installation
 ------------------
-Detailed information can be found in the [simlabTrace wiki](https://github.com/kamwar/simlabTrace/wiki)
+Flash the SIMtrace board with the **SIM forwarder** firmware.  
+Detailed information can be found in the [simlabTrace wiki](https://github.com/kamwar/simlabTrace/wiki).
 
 Verifying environment setup
 ===========================
