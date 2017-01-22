@@ -46,6 +46,17 @@ simLAB installation under Linux
   $ sudo python simlab.py
   ```
 
+> **Linux issues**<br>
+  ```
+  File "/usr/local/lib/python2.7/dist-packages/msgpack/fallback.py", line 347, in _read_header
+    b = ord(c)
+  TypeError: ord() expected string of length 1, but memoryview found
+  ```
+Double check the installation of the msgpack package:
+ ```
+ $ pip install --reinstall msgpack
+ ```
+
 simLAB installation under Microsoft Windows 7
 ------------------
 1. Install **python 2.7.11** 64bit<br>
