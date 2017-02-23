@@ -23,6 +23,7 @@ simLAB installation with docker
   ```
   $docker run  -it --privileged -v /dev/bus/usb:/dev/bus/usb kamwar/simlab
   ```
+  Raspberry Pi install guide: https://hub.docker.com/r/kamwar/rpi-simlab/
 
 4. To start simLAB with virtual SIM use the following command inside container
   ```
