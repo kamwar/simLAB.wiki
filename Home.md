@@ -87,20 +87,14 @@ There are problems with installing lxml by pip, use easy_install instead
   ```
   >Note: don't use "pip install pyscard", ../smartcard/scard/scard.py will be missing
 
-6. Download libusb from https://sourceforge.net/projects/libusb/files/libusb-1.0/<br>
-Copy .\MS64\dll\libusb-1.0.dll to C:\Python27<br>
-
-7. Install AT91 drivers (only if **simTrace** hardware is connected)<br>
+6. Install AT91 drivers (only if **simTrace** hardware is connected)<br>
 Download libusb from https://sourceforge.net/projects/libusb/files/libusb-1.0/<br>
 Copy .\MS64\dll\libusb-1.0.dll to C:\Python27<br>
-Install libusb driver from https://sourceforge.net/projects/libusb-win32<br>
-Run 'Driver Install Creator Wizard' and install libusb driver for **AT91USBSserial**<br>
->Note: You might need to enable Test Signing Mode to install unsigned driver
- ```
-   $ bcdedit /set testsigning on
- ```
+Install libusbK driver with zadig<br>
+Run 'Driver Install Creator Wizard' and install libusbK driver for **AT91USBSserial**<br>
+>Note: You might need to disable driver signature enforcement (enter Test mode) to install the driver
 
-8. Download and run **simLAB**, use e.g. git-scm for windows
+7. Download and run **simLAB**, use e.g. git-scm for windows
 ```
   $ git clone https://github.com/kamwar/simLAB.git
   $ cd ./simLAB
